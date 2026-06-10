@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZYTH // STRIVE — Elite Fitness Performance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,500;0,800;1,800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-dark: #08080A;
+    --bg-card: #121216;
+    --white: #ffffff;
+    --neon-lime: #CCFF00; /* El verde eléctrico de Strive */
+    --electric-purple: #7B2CBF; /* El morado cyber de Zyth */
+    --ink3: #9E9EAE;
+    --border: rgba(255, 255, 255, 0.05);
+    --font-headline: 'Syne', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --radius: 16px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg-dark);
+    color: var(--white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV CYBER-PREMIUM ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 0 48px;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(8, 8, 10, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: var(--font-headline);
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--white);
+    text-decoration: none;
+    letter-spacing: -1px;
+  }
+  .logo span { color: var(--neon-lime); }
+  .logo em { color: var(--electric-purple); font-style: normal; }
+  
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink3);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--neon-lime); }
+  
+  .nav-actions { display: flex; align-items: center; gap: 16px; }
+  .btn-nav-ghost {
+    background: none; border: none; color: white; font-size: 13px; font-weight: 600; cursor: pointer; text-transform: uppercase;
+  }
+  .btn-nav {
+    background: var(--electric-purple);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 40px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all .2s;
+    box-shadow: 0 0 20px rgba(123, 44, 191, 0.4);
+  }
+  .btn-nav:hover { background: var(--neon-lime); color: var(--bg-dark); box-shadow: 0 0 20px rgba(204, 255, 0, 0.4); }
+
+  /* ── HERO BRUTALISTA ── */
+  .hero {
+    min-height: 100vh;
+    padding-top: 90px;
+    display: grid;
+    grid-template-columns: 1.10fr 0.90fr;
+    position: relative;
+  }
+  .hero-left {
+    padding: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    z-index: 5;
+  }
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(204, 255, 0, 0.1);
+    border: 1px solid rgba(204, 255, 0, 0.2);
+    color: var(--neon-lime);
+    padding: 6px 14px;
+    border-radius: 40px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    width: max-content;
+    margin-bottom: 28px;
+  }
+  .hero h1 {
+    font-family: var(--font-headline);
+    font-size: clamp(48px, 6vw, 84px);
+    line-height: 0.95;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+  }
+  .hero h1 span {
+    color: transparent;
+    -webkit-text-stroke: 1.5px white;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--neon-lime);
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: var(--ink3);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 24px; }
+  .btn-hero-primary {
+    background: var(--neon-lime);
+    color: var(--bg-dark);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    border: none;
+    padding: 18px 40px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all .25s;
+    box-shadow: 0 10px 30px rgba(204, 255, 0, 0.2);
+  }
+  .btn-hero-primary:hover { background: white; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(255, 255, 255, 0.2); }
+  
+  .hero-right {
+    position: relative;
+    background-image: linear-gradient(to right, var(--bg-dark) 5%, transparent 40%), url('https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=1000&auto=format&fit=cover');
+    background-size: cover;
+    background-position: center top;
+  }
+  
+  /* Badges flotantes basados en la Ref 1 */
+  .hero-badge-container {
+    position: absolute;
+    right: 48px;
+    bottom: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .floating-stat {
+    background: rgba(18, 18, 22, 0.6);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    padding: 16px 24px;
+    border-radius: 12px;
+    text-align: right;
+    transition: transform .3s;
+  }
+  .floating-stat:hover { transform: translateX(-5px); border-color: var(--electric-purple); }
+  .floating-stat h3 { font-family: var(--font-headline); font-size: 24px; color: white; }
+  .floating-stat h3 span { color: var(--neon-lime); }
+  .floating-stat p { font-size: 11px; color: var(--ink3); text-transform: uppercase; margin-top: 2px; }
+
+  /* ── CARACTERÍSTICAS EN CINTA BARRA ── */
+  .features-strip {
+    background: var(--bg-card);
+    border-y: 1px solid var(--border);
+    padding: 40px 80px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+  }
+  .f-item { display: flex; gap: 16px; align-items: center; }
+  .f-icon { font-size: 32px; color: var(--neon-lime); }
+  .f-text h4 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+  .f-text p { font-size: 12px; color: var(--ink3); }
+
+  /* ── SECCIÓN CORTE DIAGONAL (FILOSOFÍA REF 2) ── */
+  .philosophy-section {
+    position: relative;
+    padding: 160px 80px;
+    background: linear-gradient(145deg, #0f0c1b 0%, var(--bg-dark) 60%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+  /* Corte geométrico decorativo de fondo */
+  .philosophy-section::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(220deg, transparent 70%, rgba(123, 44, 191, 0.08) 100%);
+    pointer-events: none;
+  }
+  .ph-left { position: relative; }
+  .ph-img-wrapper {
+    position: relative; border-radius: var(--radius); overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .ph-img-wrapper img { width: 100%; display: block; filter: grayscale(20%); }
+  .ph-glow-card {
+    position: absolute; bottom: -30px; right: -30px;
+    background: var(--electric-purple); padding: 32px;
+    border-radius: var(--radius); width: 260px;
+    box-shadow: 0 20px 40px rgba(123, 44, 191, 0.3);
+  }
+  .ph-glow-card h4 { font-family: var(--font-headline); font-size: 20px; text-transform: uppercase; margin-bottom: 8px; }
+  .ph-glow-card p { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+
+  .section-label {
+    font-size: 11px; font-weight: 700; color: var(--neon-lime); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 16px; display: block;
+  }
+  .ph-right h2 {
+    font-family: var(--font-headline); font-size: clamp(36px, 4vw, 54px); text-transform: uppercase; line-height: 1.05; margin-bottom: 24px;
+  }
+  .ph-text { font-size: 16px; color: var(--ink3); line-height: 1.8; margin-bottom: 32px; }
+
+  /* ── PROGRAMAS / CLASES GRID ── */
+  .programs-section { padding: 140px 80px; background: var(--bg-dark); }
+  .prog-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; }
+  .prog-header h2 { font-family: var(--font-headline); font-size: 42px; text-transform: uppercase; }
+  .view-all-link { color: var(--neon-lime); font-size: 13px; font-weight: 700; text-decoration: none; text-transform: uppercase; letter-spacing: 0.05em; }
+  
+  .programs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .prog-card {
+    background: var(--bg-card); border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--border); transition: all .35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .prog-card:hover { transform: translateY(-10px); border-color: var(--neon-lime); box-shadow: 0 20px 40px rgba(204,255,0,0.05); }
+  .prog-img { height: 220px; overflow: hidden; position: relative; }
+  .prog-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  .prog-card:hover .prog-img img { transform: scale(1.08); }
+  
+  .prog-icon-badge {
+    position: absolute; bottom: 16px; left: 16px; background: var(--neon-lime);
+    width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .prog-body { padding: 28px 24px; }
+  .prog-body h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
+  .prog-body p { font-size: 13px; color: var(--ink3); line-height: 1.6; margin-bottom: 20px; }
+  .prog-action { font-size: 12px; font-weight: 700; text-transform: uppercase; color: white; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .prog-card:hover .prog-action { color: var(--neon-lime); }
+
+  /* ── IMPACTO EN NÚMEROS (REF 1 INTERMEDIA) ── */
+  .impact-section {
+    padding: 100px 80px; background: var(--bg-card); display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 64px; align-items: center;
+  }
+  .impact-left {
+    background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1000&auto=format&fit=cover');
+    background-size: cover; background-position: center; padding: 64px; border-radius: var(--radius); border: 1px solid var(--border);
+  }
+  .impact-left h2 { font-family: var(--font-headline); font-size: 44px; text-transform: uppercase; margin-bottom: 16px; line-height: 1.1; }
+  .impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .impact-box { border-left: 2px solid var(--electric-purple); padding-left: 20px; }
+  .impact-box.lime { border-color: var(--neon-lime); }
+  .impact-num { font-family: var(--font-headline); font-size: 36px; font-weight: 800; line-height: 1; margin-bottom: 4px; }
+  .impact-box p { font-size: 12px; color: var(--ink3); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* ── TESTIMONIOS REALES ── */
+  .reviews-section { padding: 140px 80px; background: var(--bg-dark); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .review-card { background: var(--bg-card); border: 1px solid var(--border); padding: 36px; border-radius: var(--radius); }
+  .stars { color: #FFD700; font-size: 14px; margin-bottom: 16px; letter-spacing: 2px; }
+  .review-text { font-size: 14.5px; color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 28px; font-style: italic; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .reviewer-av { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: #333; }
+  .reviewer h4 { font-size: 14px; font-weight: 700; }
+  .reviewer p { font-size: 11px; color: var(--ink3); }
+
+  /* ── REGISTRO / CTA FINAL ── */
+  .join-section {
+    padding: 120px 80px; background: linear-gradient(180deg, var(--bg-dark) 0%, #0c0814 100%); text-align: center; position: relative;
+  }
+  .join-container { max-width: 640px; margin: 0 auto; position: relative; z-index: 5; }
+  .join-container h2 { font-family: var(--font-headline); font-size: 56px; text-transform: uppercase; margin-bottom: 20px; line-height: 1; }
+  .join-container p { color: var(--ink3); font-size: 16px; margin-bottom: 40px; line-height: 1.6; }
+  
+  .join-form { display: flex; background: var(--bg-card); padding: 8px; border-radius: 14px; border: 1px solid var(--border); }
+  .join-input {
+    background: none; border: none; padding: 0 24px; color: white; font-family: var(--font-sans); font-size: 14px; flex-grow: 1; outline: none;
+  }
+  .join-submit {
+    background: var(--neon-lime); color: var(--bg-dark); border: none; padding: 16px 36px; font-weight: 800; text-transform: uppercase; font-size: 13px; border-radius: 10px; cursor: pointer; transition: background .2s;
+  }
+  .join-submit:hover { background: white; }
+
+  /* ── FOOTER CORPORATIVO TOTAL ── */
+  footer { background: #040405; padding: 80px 80px 40px; border-top: 1px solid var(--border); }
+  .footer-top { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 64px; padding-bottom: 60px; border-bottom: 1px solid var(--border); margin-bottom: 40px; }
+  .footer-brand h3 { font-family: var(--font-headline); font-size: 24px; margin-bottom: 16px; }
+  .footer-brand p { font-size: 13.5px; color: var(--ink3); line-height: 1.6; max-width: 300px; }
+  .footer-col h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 20px; color: white; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col a { color: var(--ink3); text-decoration: none; font-size: 13.5px; transition: color .2s; }
+  .footer-col a:hover { color: var(--neon-lime); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--ink3); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    nav { padding: 0 24px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 450px; background-position: center center; }
+    .hero-left { padding: 80px 24px; }
+    .features-strip { grid-template-columns: 1fr 1fr; gap: 24px; padding: 40px 24px; }
+    .philosophy-section { grid-template-columns: 1fr; gap: 64px; padding: 100px 24px; }
+    .programs-section, .impact-section, .reviews-section, .join-section, footer { padding: 100px 24px; }
+    .programs-grid { grid-template-columns: 1fr 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .impact-section { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+  @media (max-width: 640px) {
+    .nav-links, .nav-actions { display: none; }
+    .programs-grid { grid-template-columns: 1fr; }
+    .features-strip { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .join-form { flex-direction: column; background: none; border: none; p: 0; gap: 12px; }
+    .join-input { background: var(--bg-card); padding: 18px; border-radius: 10px; border: 1px solid var(--border); }
+    .ph-glow-card { position: relative; bottom: 0; right: 0; width: 100%; margin-top: 20px; }
+  }
+
+  /* Revelación limpia */
+  .reveal { opacity: 0; transform: translateY(24px); transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">ZYTH<span>//</span><em>STRIVE</em></a>
+  <ul class="nav-links">
+    <li><a href="#programas">Programas</a></li>
+    <li><a href="#filosofia">Filosofía</a></li>
+    <li><a href="#impacto">Resultados</a></li>
+    <li><a href="#comunidad">Comunidad</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-nav-ghost">Ingresar</button>
+    <button class="btn-nav" onclick="document.getElementById('unirse').scrollIntoView({behavior:'smooth'})">Prueba Gratis</button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Descubre tu potencial absoluto</div>
+    <h1>Entrena <span>duro</span><br>Vive <em>Fuerte</em></h1>
+    <p class="hero-sub">Te ayudamos a construir fuerza física, reprogramar tu confianza mental y alcanzar tus objetivos con entrenadores certificados de nivel mundial.</p>
+    
+    <div class="hero-actions">
+      <button class="btn-hero-primary" onclick="document.getElementById('programas').scrollIntoView({behavior:'smooth'})">Explorar Programas</button>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-badge-container">
+      <div class="floating-stat">
+        <h3>15<span>+</span></h3>
+        <p>Años de Experiencia</p>
+      </div>
+      <div class="floating-stat">
+        <h3>50<span>+</span></h3>
+        <p>Entrenadores Expertos</p>
+      </div>
+      <div class="floating-stat">
+        <h3>10K<span>+</span></h3>
+        <p>Miembros Activos</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="features-strip">
+  <div class="f-item">
+    <div class="f-icon">🏋️‍♂️</div>
+    <div class="f-text">
+      <h4>Equipos de Élite</h4>
+      <p>Tecnología Hammer Strength®</p>
+    </div>
+  </div>
+  <div class="f-item">
+    <div class="f-icon">👤</div>
+    <div class="f-text">
+      <h4>Coches Expertos</h4>
+      <p>Acompañamiento en cada fase</p>
+    </div>
+  </div>
+  <div class="f-item">
+    <div class="f-icon">📋</div>
+    <div class="f-text">
+      <h4>Planes a Medida</h4>
+      <p>Entrenamiento y nutrición premium</p>
+    </div>
+  </div>
+  <div class="f-item">
+    <div class="f-icon">⚡</div>
+    <div class="f-text">
+      <h4>Resultados Reales</h4>
+      <p>Enfoque en salud sostenible</p>
+    </div>
+  </div>
+</div>
+
+<section class="philosophy-section" id="filosofia">
+  <div class="ph-left reveal">
+    <div class="ph-img-wrapper">
+      <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=800&auto=format&fit=cover" alt="Atleta entrenando duro">
+    </div>
+    <div class="ph-glow-card">
+      <h4>Tu único límite eres tú</h4>
+      <p>Creemos firmemente que el fitness no es solo moldear el cuerpo; se trata de dominar la mente, la disciplina y el estilo de vida.</p>
+    </div>
+  </div>
+  <div class="ph-right reveal">
+    <span class="section-label">Nuestra Filosofía</span>
+    <h2>Rompe barreras. El éxito requiere disciplina.</h2>
+    <p class="ph-text">En ZYTH // STRIVE huimos de las rutinas milagro de redes sociales. Diseñamos sistemas de carga progresiva basados en ciencia deportiva real para que alcances un rendimiento que nunca creíste posible.</p>
+    <button class="btn-hero-primary" onclick="document.getElementById('unirse').scrollIntoView({behavior:'smooth'})">Iniciar Mi Viaje</button>
+  </div>
+</section>
+
+<section class="programs-section" id="programas">
+  <div class="prog-header reveal">
+    <div>
+      <span class="section-label">Nuestros Programas</span>
+      <h2>Encuentra tu sistema ideal</h2>
+    </div>
+    <a href="#" class="view-all-link">Ver Todos Los Programas →</a>
+  </div>
+
+  <div class="programs-grid reveal">
+    <div class="prog-card">
+      <div class="prog-img">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=500&auto=format&fit=cover" alt="Fuerza">
+        <div class="prog-icon-badge">⚡</div>
+      </div>
+      <div class="prog-body">
+        <h3>Strength Training</h3>
+        <p>Construcción de masa muscular densa, aumento de fuerza estructural y mejora de potencia muscular.</p>
+        <a href="#" class="prog-action">Saber Más →</a>
+      </div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-img">
+        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=500&auto=format&fit=cover" alt="Yoga">
+        <div class="prog-icon-badge">🧘</div>
+      </div>
+      <div class="prog-body">
+        <h3>Yoga & Flexibility</h3>
+        <p>Optimiza tus rangos de movimiento, balance articular y reduce el estrés acumulado sistémico.</p>
+        <a href="#" class="prog-action">Saber Más →</a>
+      </div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-img">
+        <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=500&auto=format&fit=cover" alt="Cardio">
+        <div class="prog-icon-badge">🔥</div>
+      </div>
+      <div class="prog-body">
+        <h3>Cardio & HIIT</h3>
+        <p>Quema calórica acelerada post-entrenamiento e incremento exponencial de tu salud cardiovascular.</p>
+        <a href="#" class="prog-action">Saber Más →</a>
+      </div>
+    </div>
+    <div class="prog-card">
+      <div class="prog-img">
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=500&auto=format&fit=cover" alt="Nutricion">
+        <div class="prog-icon-badge">🥗</div>
+      </div>
+      <div class="prog-body">
+        <h3>Nutrition Coaching</h3>
+        <p>Planes personalizados macro-calculados para nutrir tu tejido muscular y acelerar la pérdida de grasa.</p>
+        <a href="#" class="prog-action">Saber Más →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="impact-section" id="impacto">
+  <div class="impact-left reveal">
+    <h2>NUESTRO IMPACTO<br>EN NÚMEROS REALES</h2>
+  </div>
+  <div class="impact-grid reveal">
+    <div class="impact-box">
+      <div class="impact-num">10K+</div>
+      <p>Miembros Activos</p>
+    </div>
+    <div class="impact-box lime">
+      <div class="impact-num">150+</div>
+      <p>Rutinas Semanales</p>
+    </div>
+    <div class="impact-box lime">
+      <div class="impact-num">98%</div>
+      <p>Casos de Éxito</p>
+    </div>
+    <div class="impact-box">
+      <div class="impact-num">500K+</div>
+      <p>Horas de Entrenamiento</p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews-section" id="comunidad">
+  <div class="prog-header reveal">
+    <div>
+      <span class="section-label">Lo Que Dicen</span>
+      <h2>Gente Real, Resultados Visibles</h2>
+    </div>
+  </div>
+
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"La infraestructura de ZYTH // STRIVE es de otro planeta. Los racks, la calidad del ambiente y los coaches de fuerza me mantuvieron súper motivado desde el día uno."</p>
+      <div class="reviewer">
+        <img class="reviewer-av" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=cover" alt="Sarah">
+        <div>
+          <h4>Sarah Johnson</h4>
+          <p>Miembro desde hace 2 años</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"El plan nutricional estructurado combinado con el entrenamiento HIIT me ayudó a bajar mi porcentaje de grasa al 12% en tiempo récord. Totalmente recomendado."</p>
+      <div class="reviewer">
+        <img class="reviewer-av" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=cover" alt="Michael">
+        <div>
+          <h4>Michael Brown</h4>
+          <p>Atleta de Rendimiento</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"La mejor experiencia en un gimnasio. Instalaciones impecablemente limpias, máquinas ergonómicas de última generación y una comunidad súper enfocada."</p>
+      <div class="reviewer">
+        <img class="reviewer-av" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=cover" alt="Emily">
+        <div>
+          <h4>Emily Davis</h4>
+          <p>Miembro Fitness</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="join-section" id="unirse">
+  <div class="join-container reveal">
+    <h2>Mantente Enfocado.<br>Consigue tu Pase.</h2>
+    <p>Regístrate hoy mismo y recibe una sesión de diagnóstico corporal completa y un pase de acceso libre por 3 días a nuestras sedes exclusivas de Bogotá.</p>
+    
+    <form class="join-form" onsubmit="event.preventDefault(); alert('¡Felicidades! Tu pase de acceso exclusivo fue enviado a tu correo.');">
+      <input type="email" class="join-input" placeholder="Tu correo electrónico principal" required>
+      <button type="submit" class="join-submit">Obtener Pase Gratis</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <h3>ZYTH//STRIVE</h3>
+      <p>Potenciamos cuerpos y mentes a través de la disciplina, el diseño de entrenamiento riguroso y la comunidad deportiva más fuerte de la región.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Programas</h4>
+      <ul>
+        <li><a href="#">Fuerza Absoluta</a></li>
+        <li><a href="#">HIIT & Acondicionamiento</a></li>
+        <li><a href="#">Flexibilidad Funcional</a></li>
+        <li><a href="#">Nutrición Deportiva</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Compañía</h4>
+      <ul>
+        <li><a href="#">Sobre Nosotros</a></li>
+        <li><a href="#">Sedes & Horarios</a></li>
+        <li><a href="#">Planes de Membresía</a></li>
+        <li><a href="#">Contacto Directo</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 ZYTH // STRIVE Gym Performance. Todos los derechos reservados.</p>
+    <p>Desarrollado para Atletas de Élite</p>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const reveals = document.querySelectorAll('.reveal');
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.12
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    reveals.forEach(el => observer.observe(el));
+  });
+</script>
+
+</body>
+</html>
